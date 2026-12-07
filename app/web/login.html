@@ -1,0 +1,16 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#070d0c"><title>Jarvis</title>
+<link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<style>*{box-sizing:border-box}body{margin:0;min-height:100svh;display:grid;place-items:center;background:radial-gradient(50% 40% at 50% 0%,rgba(90,255,139,.14),transparent 70%),#070d0c;color:#eaf6f1;font:16px "Plus Jakarta Sans",sans-serif;padding:16px}
+form{width:min(380px,100%);background:rgba(13,24,22,.85);border:1px solid rgba(255,255,255,.08);border-radius:20px;padding:28px;box-shadow:0 20px 60px -20px rgba(0,0,0,.7)}
+.m{height:42px;margin-bottom:18px}
+h1{font:800 28px "Plus Jakarta Sans";letter-spacing:-.02em;margin:0 0 20px}h1 em{font:italic 400 30px "Instrument Serif";color:#73ff90}label{display:block;font-size:13px;color:#a2b9b0;margin-bottom:14px}
+input{width:100%;margin-top:6px;background:#132320;border:1px solid rgba(255,255,255,.12);border-radius:10px;color:#eaf6f1;font:16px "Plus Jakarta Sans";min-height:48px;padding:0 14px}input:focus{outline:none;border-color:#42e873;box-shadow:0 0 0 3px rgba(90,255,139,.13)}
+button{width:100%;min-height:50px;border:0;border-radius:12px;background:linear-gradient(180deg,#73ff90,#42e873);color:#06160c;font:700 16px "Plus Jakarta Sans";cursor:pointer}p{color:#ff8fa3;min-height:22px;font-size:14px}
+form{border-color:rgba(85,230,222,.28);border-radius:8px;border-top:2px solid #55e6de}
+h1,h1 em{font:800 27px ui-monospace,"Cascadia Code",Consolas,monospace}
+input,button{border-radius:6px}
+button:focus-visible{outline:2px solid #55e6de;outline-offset:3px}
+</style></head>
+<body><form id="f"><img class="m" src="/static/logo.svg" alt="Stark Jarvis"><h1>Entrar no <em>Jarvis</em></h1><label>Senha<input id="s" type="password" autocomplete="current-password" required></label><label>Código do autenticador<input id="c" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required></label><p id="e"></p><button>Entrar</button></form>
+<script>document.getElementById('f').onsubmit=async e=>{e.preventDefault();const r=await fetch('/api/login',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({senha:s.value,codigo:c.value})});if(r.ok)location.href='/';else{const d=await r.json().catch(()=>({}));document.getElementById('e').textContent=d.detail||'Erro';c.value=''}}</script></body></html>

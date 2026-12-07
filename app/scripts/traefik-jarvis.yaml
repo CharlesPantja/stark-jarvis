@@ -1,0 +1,19 @@
+http:
+  routers:
+    jarvis:
+      rule: Host(`jarvis.SEU-DOMINIO.com.br`)
+      entryPoints: [https]
+      service: jarvis
+      tls: {certResolver: letsencrypt}
+    jarvis-http:
+      rule: Host(`jarvis.SEU-DOMINIO.com.br`)
+      entryPoints: [http]
+      middlewares: [jarvis-https]
+      service: jarvis
+  middlewares:
+    jarvis-https:
+      redirectScheme: {scheme: https}
+  services:
+    jarvis:
+      loadBalancer:
+        servers: [{url: "http://HOST-DO-JARVIS:8787"}]

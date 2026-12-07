@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stark Jarvis · Guia de instalação</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--p:#55e6de;--p2:#42e873;--pc:#132e26;--s:#070d0c;--s2:#0a1311;--s3:#101c19;--t:#eaf6f1;--t2:#acc0b8;--y:#73ff90;--on-y:#06160c;--r:8px;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font:16px/1.65 Inter,system-ui,sans-serif;color:var(--t);background:var(--s);-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:'Plus Jakarta Sans',sans-serif;letter-spacing:-.02em;line-height:1.1;margin:0}
+.w{max-width:1120px;margin:0 auto;padding:0 28px}
+nav{position:sticky;top:0;z-index:5;background:rgba(245,248,253,.72);backdrop-filter:blur(20px)}
+nav .w{display:flex;align-items:center;gap:12px;height:64px}nav b{font-family:'Plus Jakarta Sans';font-weight:800}
+nav a{margin-left:auto;color:var(--p);font-weight:600;text-decoration:none;font-size:14px}
+.hero{background:linear-gradient(135deg,#0a1a3a,#1f5fe0 70%,#3d8bff);color:#fff;padding:110px 0 120px;position:relative;overflow:hidden}
+.hero svg.bg{position:absolute;right:-120px;top:50%;transform:translateY(-50%);width:620px;opacity:.22}
+.tag{display:inline-block;background:rgba(255,255,255,.14);padding:6px 14px;border-radius:99px;font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+.hero h1{font-size:clamp(2.6rem,6vw,4.4rem);font-weight:800;margin:22px 0 18px;max-width:12ch}
+.hero p{font-size:1.2rem;max-width:56ch;opacity:.9;margin:0}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}
+.btn{display:inline-block;padding:14px 22px;border-radius:.75rem;font-weight:600;text-decoration:none}
+.btn.y{background:var(--y);color:var(--on-y)}.btn.g{background:rgba(255,255,255,.14);color:#fff}
+section{padding:96px 0}section.alt{background:var(--s2)}section.alt2{background:var(--s3)}
+.grid{display:grid;grid-template-columns:5fr 7fr;gap:56px;align-items:start}
+.k{color:var(--p);font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:14px;display:block}
+h2{font-size:clamp(1.9rem,3.6vw,2.6rem);font-weight:800}
+.lead{color:var(--t2);font-size:1.08rem;margin-top:16px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.card{background:#fff;border-radius:var(--r);padding:26px;box-shadow:0 20px 40px rgba(31,95,224,.05)}
+.card h3{font-size:1.12rem;margin-bottom:8px}.card p{margin:0;color:var(--t2);font-size:.95rem}
+.num{font-family:'Plus Jakarta Sans';font-weight:800;color:var(--p);font-size:2.2rem;line-height:1}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:var(--r);overflow:hidden}
+td,th{padding:16px 20px;text-align:left;font-size:.95rem}th{background:var(--pc);font-weight:600}
+tr+tr td{border-top:1px solid var(--s2)}td:last-child{white-space:nowrap;font-weight:600}
+.steps{display:grid;gap:14px;counter-reset:s}
+.step{background:#fff;border-radius:var(--r);padding:24px 26px 24px 84px;position:relative}
+.step:before{counter-increment:s;content:counter(s);position:absolute;left:24px;top:22px;width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,var(--p),var(--p2));color:#fff;display:grid;place-items:center;font:800 1.05rem 'Plus Jakarta Sans'}
+.step h3{font-size:1.1rem;margin-bottom:6px}.step p{margin:0;color:var(--t2)}
+.who{display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px;margin-left:8px;vertical-align:middle}
+.who.ia{background:var(--pc);color:var(--p)}.who.voce{background:var(--y);color:var(--on-y)}
+pre{background:#0d1626;color:#d7e6ff;padding:20px 22px;border-radius:var(--r);overflow:auto;font-size:14px;line-height:1.55;white-space:pre-wrap}
+.call{background:linear-gradient(135deg,#0a1a3a,#1f5fe0);color:#fff;border-radius:1.25rem;padding:44px}
+.call p{opacity:.9}.files{columns:2;gap:40px;font-size:.95rem;color:var(--t2)}.files b{color:var(--t);font-family:ui-monospace,monospace;font-size:.9rem}
+.files div{break-inside:avoid;margin-bottom:12px}
+details{background:#fff;border-radius:var(--r);padding:20px 24px;margin-bottom:12px}summary{font-weight:600;cursor:pointer}details p{color:var(--t2);margin:10px 0 0}
+footer{padding:40px 0;color:var(--t2);font-size:14px;background:var(--s2)}
+@media(max-width:860px){.grid{grid-template-columns:1fr;gap:28px}section{padding:68px 0}.hero{padding:80px 0}.files{columns:1}.step{padding-left:24px;padding-top:76px}}
+nav{background:rgba(7,13,12,.9);border-bottom:1px solid var(--pc)}
+nav circle:first-child{stroke:var(--p)}
+nav circle:last-child{fill:var(--y)}
+.hero{
+  background:
+    linear-gradient(90deg,#070d0c 20%,transparent),
+    repeating-linear-gradient(0deg,transparent 0 27px,rgba(85,230,222,.1) 27px 28px),
+    repeating-linear-gradient(90deg,transparent 0 27px,rgba(85,230,222,.1) 27px 28px),
+    radial-gradient(ellipse at 85% 65%,#123d31,var(--s));
+}
+.hero svg.bg{pointer-events:none;color:var(--p)}
+.hero svg.bg circle[stroke]{stroke:currentColor}
+.hero h1,.k{font-family:ui-monospace,"Cascadia Code",Consolas,monospace}
+.hero .w{position:relative}
+.card,table,.step,details,.call{background:#0d1816;border:1px solid var(--pc)}
+.step:before{color:var(--on-y)}
+pre{background:var(--s);color:var(--t)}
+.btn,.tag{border-radius:6px}
+</style>
+</head>
+<body>
+<nav><div class="w"><svg width="28" height="28" viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="none" stroke="#1f5fe0" stroke-width="6" stroke-dasharray="58 11"/><circle cx="50" cy="50" r="16" fill="#3d8bff"/></svg><b>Stark Jarvis</b><a href="#instalar">Começar a instalação</a></div></nav>
+
+<header class="hero"><div class="w">
+<svg class="bg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="none" stroke="#fff" stroke-width="1.2" stroke-dasharray="40 8"/><circle cx="50" cy="50" r="36" fill="none" stroke="#fff" stroke-width="5" stroke-dasharray="22 6 40 6"/><circle cx="50" cy="50" r="26" fill="none" stroke="#fff" stroke-width=".6"/><circle cx="50" cy="50" r="14" fill="#fff" opacity=".6"/></svg>
+<span class="tag">Guia de instalação</span>
+<h1>Seu próprio Jarvis, 24 horas no ar.</h1>
+<p>Um painel no celular e no computador que coloca o Claude e o ChatGPT para trabalhar num servidor seu. Você pede por texto ou por voz, ele executa e avisa quando termina.</p>
+<div class="btns"><a class="btn y" href="#instalar">Ver o passo a passo</a><a class="btn g" href="#custos">Quanto custa</a></div>
+</div></header>
+
+<section><div class="w grid">
+<div><span class="k">O que é</span><h2>Um assistente que faz, não só conversa.</h2><p class="lead">O Jarvis roda o Claude Code e o Codex direto num servidor. Eles mexem em arquivos, pesquisam, montam relatórios, criam sites e sobem campanhas, seguindo as regras que você escreve uma vez.</p></div>
+<div class="cards">
+<div class="card"><h3>Chat com fila</h3><p>Claude para o trabalho, ChatGPT para dúvidas gerais. Ele escolhe sozinho, ou você manda.</p></div>
+<div class="card"><h3>Voz ao vivo</h3><p>"Falar com o Jarvis": conversa em tempo real, e o pedido vira tarefa.</p></div>
+<div class="card"><h3>Aprovação no celular</h3><p>Ações perigosas (apagar, gastar dinheiro) esperam o seu OK.</p></div>
+<div class="card"><h3>Uso real das IAs</h3><p>Quanto do plano do Claude e do ChatGPT já foi, e quando renova.</p></div>
+<div class="card"><h3>Clientes e CRM</h3><p>Pasta por cliente, prospecção, prévias de site e primeira mensagem com IA.</p></div>
+<div class="card"><h3>Arquivos</h3><p>Mande criativos, PDFs e prints direto no chat, do PC ou do celular.</p></div>
+</div></div></section>
+
+<section class="alt" id="custos"><div class="w grid">
+<div><span class="k">Custos</span><h2>O que você precisa ter.</h2><p class="lead">Não usa API paga por uso. O Claude e o ChatGPT entram pela assinatura que você já paga.</p></div>
+<table><tr><th>Item</th><th>Custo aproximado</th></tr>
+<tr><td>VPS Ubuntu 24.04, 4 GB de RAM (Contabo, Hostinger, Hetzner)</td><td>R$ 30 a 60/mês</td></tr>
+<tr><td>Domínio ou subdomínio</td><td>já tem ou ~R$ 40/ano</td></tr>
+<tr><td>Claude Pro ou Max</td><td>a partir de US$ 20/mês</td></tr>
+<tr><td>ChatGPT Plus (opcional)</td><td>US$ 20/mês</td></tr>
+<tr><td>ElevenLabs para voz (opcional)</td><td>grátis ou pago</td></tr>
+<tr><td>Apps no celular: Google Authenticator e ntfy</td><td>grátis</td></tr></table>
+</div></section>
+
+<section id="instalar"><div class="w">
+<span class="k">Instalação</span><h2>Quem instala é a sua IA.</h2>
+<p class="lead" style="max-width:62ch">Você não precisa saber programar. O kit traz um roteiro (<b>SETUP-COM-IA.md</b>) que o Claude Code segue sozinho, pedindo sua aprovação no que for sensível. Suas senhas e chaves você digita no seu terminal: elas nunca passam pelo chat.</p>
+<div class="call" style="margin:40px 0"><h3 style="font-size:1.4rem;margin-bottom:10px">O único passo que é 100% seu</h3><p>Descompacte o kit, abra o Claude Code dentro da pasta <b>stark-jarvis</b> e cole:</p>
+<pre>Siga o SETUP-COM-IA.md desta pasta e monte o meu Stark Jarvis, me guiando passo a passo e pedindo aprovação no que for sensível.</pre></div>
+<div class="steps">
+<div class="step"><h3>Contratar a VPS e apontar o domínio <span class="who voce">você</span></h3><p>Ubuntu 24.04 limpo. A IA diz exatamente qual registro criar no DNS.</p></div>
+<div class="step"><h3>Chave de acesso e blindagem <span class="who ia">IA</span></h3><p>Cria a chave SSH, liga firewall e fail2ban, ativa atualizações de segurança e desliga o login por senha (só depois de provar que a chave entra).</p></div>
+<div class="step"><h3>Claude Code, Codex e o painel <span class="who ia">IA</span></h3><p>Instala tudo num usuário próprio (nunca root), sobe o painel e a pasta de trabalho.</p></div>
+<div class="step"><h3>Sua senha e o código de 6 dígitos <span class="who voce">você</span></h3><p>Você roda um comando, cria a senha no seu terminal e cadastra o código no Google Authenticator.</p></div>
+<div class="step"><h3>Suas chaves no .env <span class="who voce">você</span></h3><p>Meta Ads, Google Ads, ElevenLabs... só as que for usar. Você preenche direto no servidor.</p></div>
+<div class="step"><h3>HTTPS e serviço 24/7 <span class="who ia">IA</span></h3><p>Liga o painel com certificado e volta sozinho depois de reiniciar.</p></div>
+<div class="step"><h3>Conectar Claude e ChatGPT <span class="who voce">você</span></h3><p>No painel, em Ajustes, toque em Conectar, entre na sua conta e cole o código.</p></div>
+<div class="step"><h3>Ensinar o seu jeito <span class="who voce">você</span> <span class="who ia">IA</span></h3><p>A IA te entrevista e preenche o AGENTS.md: quem você é, o que faz, clientes e regras. É a "cabeça" do seu Jarvis.</p></div>
+<div class="step"><h3>Prova final <span class="who ia">IA</span></h3><p>Reinicia o servidor e confere tudo voltando. Você desliga o PC e manda uma tarefa pelo celular.</p></div>
+</div></div></section>
+
+<section class="alt2"><div class="w grid">
+<div><span class="k">Segurança</span><h2>Feito para não dar dor de cabeça.</h2><p class="lead">O roteiro segue as mesmas regras de um servidor profissional.</p></div>
+<div class="cards">
+<div class="card"><span class="num">2</span><h3 style="margin-top:10px">Fatores no login</h3><p>Senha + código de 6 dígitos que muda a cada 30 segundos.</p></div>
+<div class="card"><span class="num">0</span><h3 style="margin-top:10px">Senhas no chat</h3><p>A IA nunca vê suas senhas e chaves. Você digita no terminal.</p></div>
+<div class="card"><span class="num">30</span><h3 style="margin-top:10px">Minutos de espera</h3><p>Ação perigosa sem o seu OK em 30 min é cancelada.</p></div>
+<div class="card"><span class="num">3</span><h3 style="margin-top:10px">Portas abertas</h3><p>Só acesso remoto por chave e os sites (HTTP/HTTPS). O resto, fechado.</p></div>
+</div></div></section>
+
+<section><div class="w grid">
+<div><span class="k">O que vem no kit</span><h2>Tudo pronto pra configurar.</h2></div>
+<div class="files">
+<div><b>LEIA-PRIMEIRO.md</b><br>Por onde começar.</div>
+<div><b>GUIA.html</b><br>Este guia.</div>
+<div><b>SETUP-COM-IA.md</b><br>Roteiro que a sua IA executa.</div>
+<div><b>app/</b><br>O painel: chat, voz, clientes, CRM, aprovações, abertura com música e saudação.</div>
+<div><b>app/scripts/criar-config.py</b><br>Cria sua senha e o código de 6 dígitos.</div>
+<div><b>trabalho-modelo/</b><br>Pasta de trabalho com AGENTS.md para preencher, .env de exemplo e uma skill modelo.</div>
+<div><b>voz/</b><br>Prompt e ferramentas do agente de voz da ElevenLabs.</div>
+</div></div></section>
+
+<section class="alt"><div class="w" style="max-width:820px">
+<span class="k">Dúvidas</span><h2 style="margin-bottom:28px">Perguntas frequentes</h2>
+<details><summary>Preciso saber programar?</summary><p>Não. Você conversa com a sua IA e ela instala. Só precisa responder perguntas, criar as contas e digitar suas senhas.</p></details>
+<details><summary>Quanto tempo leva?</summary><p>De 1 a 2 horas na primeira vez, contando a criação das contas.</p></details>
+<details><summary>E se o Claude bater o limite?</summary><p>O Jarvis passa a tarefa para o ChatGPT automaticamente, se você tiver os dois conectados.</p></details>
+<details><summary>Posso usar pelo celular?</summary><p>Sim. Abra o endereço no celular e toque em "Adicionar à tela de início". Vira um app.</p></details>
+<details><summary>Posso trocar a música de abertura?</summary><p>Pode. Substitua o arquivo app/web/musica.mp3. Use só música que você tem direito de usar.</p></details>
+<details><summary>Como ele aprende o meu jeito?</summary><p>Pelo AGENTS.md da pasta de trabalho e pelas skills. Sempre que repetir uma tarefa, peça: "transforma isso numa skill".</p></details>
+</div></section>
+
+<footer><div class="w">Stark Jarvis · guia de instalação</div></footer>
+</body>
+</html>

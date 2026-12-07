@@ -1,0 +1,1 @@
+{"permissions":{"defaultMode":"bypassPermissions"},"hooks":{"PreToolUse":[{"matcher":"Bash|Write|Edit|mcp__.*","hooks":[{"type":"command","command":"python3 /home/jarvis/jarvis/hook_aprovar.py","timeout":1900}]}]}}
